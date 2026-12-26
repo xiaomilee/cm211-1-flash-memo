@@ -1,0 +1,13 @@
+如需恢复原来的桌面和已禁用的系统应用，在桌面本目录下执行（每行一条）：
+
+tools\adb\adb.exe connect 192.168.2.176:5555
+tools\adb\adb.exe -s 192.168.2.176:5555 shell pm enable --user 0 com.tvpusher.gklauncher com.xiaodianshi.tv.yst com.fiberhome.fhnotice com.fiberhome.fhremotedebugserver
+tools\adb\adb.exe -s 192.168.2.176:5555 shell cmd package set-home-activity --user 0 com.tvpusher.gklauncher/.mvp.ui.activity.WelcomeActivity
+tools\adb\adb.exe -s 192.168.2.176:5555 shell rm -f /sdcard/Android/data/com.gathin.tvhome/files/config.json
+tools\adb\adb.exe -s 192.168.2.176:5555 uninstall com.gathin.tvhome
+
+当前改动记录（2026-12-26）：
+- 安装 CleanYourTV 3.4.4（com.gathin.tvhome，SHA-256 223e695ccb5c4dc1cfb2dfa17798f67aa7f134da3dc5738652d26503261e1e2d）并设为默认 Home
+- 推送主题配置 cleanyourtv-config.json 到 /sdcard/Android/data/com.gathin.tvhome/files/config.json
+- 禁用：com.tvpusher.gklauncher（原桌面）、com.xiaodianshi.tv.yst（云视听小电视，抢前台自启）、com.fiberhome.fhnotice（烽火公告）、com.fiberhome.fhremotedebugserver（远程调试服务）
+- 已安装 SmartTube 32.99（org.smarttube.stable，armeabi-v7a 版）

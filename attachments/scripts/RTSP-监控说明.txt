@@ -1,0 +1,25 @@
+盒子 RTSP 监控配置（slimBOXtv 9.10 / E900V22C-3B，Android 9，armeabi-v7a）
+
+两路摄像头：
+  院子：rtsp://192.168.2.6:44509/d329823b1d66d16f      （H.264+AAC，无认证，SDP 控制地址指向 192.168.2.137:554）
+  车库：rtsp://159:<密码>@192.168.2.73:8554/ch3           （Digest 认证，需用户名/密码，详见本地原版说明）
+
+已安装并实测可用（两路都正常出实时画面）：
+1) OpenIPC Decoder（com.openipc.decoder，v2.38.1，562KB，开源免费，GitHub OpenIPC/decoder）
+   - 已把两路 URL 写入 /data/data/com.openipc.decoder/shared_prefs/settings.xml（host_0、host_1，加密保存）
+   - 已切到 Grid 双画面并排模式，可同时看院子+车库，CPU 总占用约 70%（4 核）
+   - 遥控器操作：OK 打开菜单 → 1~8 选机位 / Grid 网格 / Slides 轮播 / Settings 改地址 / Network 看网络
+2) VLC for Android 3.6.0（org.videolan.vlc，官方 32 位 armeabi-v7a，44.6MB，Leanback TV 版）
+   - 已授予存储权限；单路全屏播放，支持 Digest 认证，院子/车库都验证通过
+   - 一键拉起命令（adb shell 执行，盒子 IP 会变，先扫 5555 端口）：
+     am start -a android.intent.action.VIEW -d "rtsp://192.168.2.6:44509/d329823b1d66d16f" -n org.videolan.vlc/.StartActivity
+     am start -a android.intent.action.VIEW -d "rtsp://159:<密码>@192.168.2.73:8554/ch3" -n org.videolan.vlc/.StartActivity
+
+关于 tinyCam Monitor PRO：
+  - 官网确认 TV 界面（Android TV / Fire TV）仅 PRO 版提供，PRO 为付费应用（Google Play / Amazon Appstore），
+    官方不提供可直接分发的免费 APK；本包未放第三方破解版。
+  - 若已购买：在盒子上启用 Play 商店（pm enable com.android.vending）并登录同一 Google 账号，从已购列表安装即可；
+    或把已购买的官方 PRO APK 推送到 /data/local/tmp 后 pm install -r -d。
+  - 若只想免费并排看两路，OpenIPC Decoder 已完全满足，且支持最多 8 路、H.264/H.265 硬解、Basic/Digest 认证。
+
+备注：本次扫描发现局域网 proxy 端口实际在 192.168.2.88:7897（此前测的 192.168.2.4:7897 为 Connection refused）。

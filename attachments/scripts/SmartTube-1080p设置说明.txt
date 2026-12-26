@@ -1,0 +1,16 @@
+SmartTube 流畅设置（slimBOXtv 9.10 / E900V22C-3B，SmartTube 32.99 32位版）
+
+问题：默认会挑 4K/VP9/60fps 流（截图右下角显示 4K/50/VP9），
+S905L3B 解出来是 3840x2160 图层再缩到 1080p 屏，surfaceflinger/合成器/UI 线程全被拖满，
+表现为 UI 卡顿、视频黑屏转圈、首页半天刷不出来（CPU 占用 ~300%）。
+另外默认还会带 com.google.android.tvrecommendations（Google 推荐同步，~90MB，间歇 9% CPU），
+TVLauncher 已禁用时它没用，已一并停用。
+
+已改好的设置（保存在 /data/data/org.smarttube.stable/files/app_prefs/video_player_data）：
+  设置 → 视频播放器 → 视频预设 → 1080p 30fps avc
+  （想要更顺滑的 60fps 可选 "1080p 60fps avc"；不要选带 vp9/vp9+hdr 或 1440p/2160p 的档位）
+
+效果：播放时总 CPU 从 ~300% 降到 ~110-130%，视频能正常解码出画面，退出播放后 UI 空闲。
+改完无需重启；若 SmartTube 设置被还原，按上面路径重新选一次即可。
+
+若要恢复 SmartTube 自动选流：设置 → 视频播放器 → 视频预设 → 禁用（不推荐，会回到 4K VP9）

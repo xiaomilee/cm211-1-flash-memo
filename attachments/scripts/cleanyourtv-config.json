@@ -1,0 +1,10 @@
+{
+  "dock_apps": ["org.smarttube.stable", "com.ant.store.appstore", "com.xiaobaifile.tv"],
+  "hidden_apps": ["com.tvpusher.gklauncher", "com.xiaodianshi.tv.yst", "com.iflytek.xiri", "com.fiberhome.factorytest"],
+  "columns": 4,
+  "rows_below_dock": 1,
+  "fill_dock": false,
+  "reduced_motion": true,
+  "background_color": "#000000",
+  "wallpaper": false
+}

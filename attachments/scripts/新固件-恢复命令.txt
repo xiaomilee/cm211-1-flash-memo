@@ -1,0 +1,29 @@
+slimBOXtv 9.10 性能优化的还原命令（adb shell 执行，需 root；本固件 adb 本身就是 root）
+
+1) 恢复蓝牙（蓝牙遥控/蓝牙音频要用时）：
+pm enable com.android.bluetooth
+setprop ctl.start vendor.bluetooth-1-0
+（注意：这个固件的蓝牙栈有 hci 崩溃循环问题，启用后会回到每 4~9 秒崩溃重启、吃 CPU）
+
+2) 恢复 WiFi HAL / 空转服务：
+setprop ctl.start wifi_preload
+setprop ctl.start wificond
+setprop ctl.start vendor.wifi_hal_legacy
+（本机无 WiFi 硬件，恢复后 android.hardware.wifi@1.0-service 会 100% 占一个核）
+
+3) 恢复被停用的应用：
+pm enable com.google.android.tvlauncher
+pm enable com.google.android.katniss
+pm enable com.android.vending
+pm enable org.cyanogenmod.appdrawer
+pm enable com.google.android.tvrecommendations
+
+4) 恢复动画：
+settings put global window_animation_scale 1
+settings put global transition_animation_scale 1
+settings put global animator_duration_scale 1
+
+5) 查看当前被停用的应用：
+pm list packages -d
+
+备注：当前桌面 com.oversea.aslauncher（Emotn UI，/system/app/EmotnUI/EmotnUI.apk）没有被改动，仍是默认 Home。
